@@ -12,9 +12,10 @@
        preferred-dark-theme = "editorial-dark"
        additional-css = ["theme/editorial.css"]
 
-   theme/head.hbs adds both themes to the theme menu and theme/fonts/ holds
-   Roboto Slab. All rules here only apply while one of them is selected, so the
-   other themes in the menu keep working. */
+   theme/head.hbs adds both themes to the theme menu and puts the title of the
+   page in the menu bar; theme/fonts/ holds Roboto Slab. All rules here only
+   apply while one of them is selected, so the other themes in the menu keep
+   working. */
 
 /* Roboto Slab, Apache License 2.0 (fonts/ROBOTO-SLAB-LICENSE.txt). It is part
    of the book, so readers don't load anything from Google. */
@@ -45,8 +46,8 @@
     /* adocBook makes the text at most 750px wide; here it uses the whole
        width. A width like 1200px limits it again. */
     --content-max-width: none;
-    /* Space above the menu bar and above the title of a chapter, on screens
-       that are wide enough for the sidebar */
+    /* Space above the menu bar and between it and the text, on screens that
+       are wide enough for the sidebar */
     --editorial-top-space: 6rem;
     --editorial-title-space: 4rem;
 
@@ -220,6 +221,49 @@ html:is(.editorial-light, .editorial-dark) .menu-title {
     font-size: 2rem;
     font-weight: 700;
 }
+/* The title of the page in the menu bar (theme/head.hbs puts it there), with
+   the title of the book in front of it, smaller. Other themes only show the
+   title of the book.
+   The title of the page comes first in the HTML and the row is reversed, so
+   when both don't fit, the title of the book wraps into a second line, which
+   is cut off. A title of the page that is too long on its own ends with "…". */
+.menu-title .editorial-page-title {
+    display: none;
+}
+html:is(.editorial-light, .editorial-dark) .menu-title:has(> .editorial-page-title) {
+    display: flex;
+    flex-flow: row-reverse wrap;
+    justify-content: center;
+    align-items: baseline;
+    align-content: flex-start;
+    height: var(--menu-bar-height);
+}
+html:is(.editorial-light, .editorial-dark) .menu-title > span {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+html:is(.editorial-light, .editorial-dark) .menu-title .editorial-page-title + .editorial-book-title {
+    flex: none;
+    color: var(--fg);
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+html:is(.editorial-light, .editorial-dark) .menu-title .editorial-page-title + .editorial-book-title::after {
+    content: "/";
+    margin-inline: 0.4em;
+    color: var(--editorial-accent);
+    font-size: 1.25em;
+}
+/* The title in the page is hidden then. It's printed, because the menu bar
+   isn't. */
+@media not print {
+    html.editorial-title-in-menu-bar:is(.editorial-light, .editorial-dark) .content main > h1:first-child {
+        display: none;
+    }
+}
+
 html:is(.editorial-light, .editorial-dark) .right-buttons .language-link {
     font-family: var(--editorial-heading-font);
     letter-spacing: 0.075em;

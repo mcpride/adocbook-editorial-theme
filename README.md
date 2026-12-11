@@ -10,8 +10,10 @@ the chapters in capitals.
   printed, it uses the colours of Editorial Light, because browsers don't print
   backgrounds.
 
-The text uses the whole width of the page, instead of the narrow column of the
-built-in themes.
+The title of the page is in the menu bar, after the title of the book, not
+above the text. When printing, it's above the text again, because the menu bar
+isn't printed. The text uses the whole width of the page, instead of the narrow
+column of the built-in themes.
 
 This directory is a sample book that uses them. To see it, run this here:
 
@@ -24,7 +26,7 @@ adocbook serve --open
 - `theme/editorial.css` holds both themes. All its rules only apply while one
   of them is selected, so the other themes keep working.
 - `theme/head.hbs` adds "Editorial Light" and "Editorial Dark" to the theme
-  menu.
+  menu and puts the title of the page in the menu bar.
 - `theme/fonts/` holds Roboto Slab. It's part of the book, so readers don't load
   anything from Google.
 
@@ -65,7 +67,7 @@ example:
     --editorial-accent: #3b8bd0;
     --editorial-toc-title: none;   /* no heading above the chapters */
     --editorial-top-space: 3rem;   /* space above the menu bar */
-    --editorial-title-space: 2rem; /* space above the title of a chapter */
+    --editorial-title-space: 2rem; /* space between the menu bar and the text */
     --content-max-width: 1200px;   /* the text is as wide as the page otherwise */
 }
 ```
@@ -73,6 +75,18 @@ example:
 The space at the top is only there on screens that are wide enough for the
 sidebar. There the menu bar stays at the top while scrolling, instead of hiding
 when you scroll down.
+
+The title of the book is left out of the menu bar when there isn't room for
+both titles. To leave it out always:
+
+```css
+html .menu-title .editorial-page-title + .editorial-book-title {
+    display: none;
+}
+```
+
+To keep the title of the page above the text, set `titleInMenuBar` in
+`theme/head.hbs` to `false`.
 
 ## Licenses
 
