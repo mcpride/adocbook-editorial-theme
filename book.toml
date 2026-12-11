@@ -1,0 +1,25 @@
+[book]
+title = "adocBook – Editorial theme"
+language = "en"
+
+[output.html]
+no-section-label = true
+git-repository-url = "https://github.com/mcpride/adocbook-editorial-theme"
+# The Editorial themes: theme/editorial.css, theme/head.hbs and theme/fonts/.
+# "Auto" in the theme menu chooses Editorial Dark in dark mode.
+default-theme = "editorial-light"
+preferred-dark-theme = "editorial-dark"
+additional-css = ["theme/editorial.css"]
+
+[output.html.fold]
+enable = true
+level = 1
+
+# Document attributes for all AsciiDoc chapters
+[asciidoc.attributes]
+product = "adocBook"
+experimental = true
+example-caption = false
+
+[language.de]
+title = "adocBook – Editorial-Theme"

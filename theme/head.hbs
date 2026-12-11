@@ -1,0 +1,44 @@
+<script>
+    // Adds "Editorial Light" and "Editorial Dark" to the theme menu, below
+    // "Auto". book.js only accepts the themes that are in the menu when it
+    // starts, so the entries have to be there before: this watches the page
+    // while it loads and adds them right away.
+    (function () {
+        const themes = [
+            ['editorial-light', 'Editorial Light'],
+            ['editorial-dark', 'Editorial Dark'],
+        ];
+        function addThemes() {
+            if (document.getElementById('mdbook-theme-' + themes[0][0])) {
+                return true;
+            }
+            const list = document.getElementById('mdbook-theme-list');
+            const auto = document.getElementById('mdbook-theme-default_theme');
+            if (!list || !auto) {
+                return false;
+            }
+            const next = auto.parentElement.nextSibling;
+            for (const [id, name] of themes) {
+                const item = document.createElement('li');
+                item.setAttribute('role', 'none');
+                const button = document.createElement('button');
+                button.setAttribute('role', 'menuitem');
+                button.className = 'theme';
+                button.id = 'mdbook-theme-' + id;
+                button.textContent = name;
+                item.appendChild(button);
+                list.insertBefore(item, next);
+            }
+            return true;
+        }
+        const observer = new MutationObserver(function () {
+            if (addThemes()) {
+                observer.disconnect();
+            }
+        });
+        observer.observe(document, { childList: true, subtree: true });
+        document.addEventListener('DOMContentLoaded', function () {
+            observer.disconnect();
+        });
+    })();
+</script>
