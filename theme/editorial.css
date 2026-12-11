@@ -12,10 +12,11 @@
        preferred-dark-theme = "editorial-dark"
        additional-css = ["theme/editorial.css"]
 
-   theme/head.hbs adds both themes to the theme menu and puts the title of the
-   page in the menu bar; theme/fonts/ holds Roboto Slab. All rules here only
-   apply while one of them is selected, so the other themes in the menu keep
-   working. */
+   theme/head.hbs adds both themes to the theme menu, puts the title of the
+   page in the menu bar and the footer from theme/header.hbs in the sidebar;
+   theme/fonts/ holds Roboto Slab. Except for the footer, all rules here only
+   apply while one of the two themes is selected, so the other themes in the
+   menu keep working. */
 
 /* Roboto Slab, Apache License 2.0 (fonts/ROBOTO-SLAB-LICENSE.txt). It is part
    of the book, so readers don't load anything from Google. */
@@ -411,6 +412,74 @@ html:is(.editorial-light, .editorial-dark) .chapter li.part-title {
 }
 html:is(.editorial-light, .editorial-dark) .chapter li.part-title:first-child {
     margin-block-start: 0;
+}
+
+/* The footer from theme/header.hbs, at the end of the sidebar and at the end
+   of the page (theme/head.hbs puts it there). The one at the end of the page
+   is only there while the sidebar is closed. These first rules apply to all
+   themes, because the footer belongs to the book. */
+.editorial-footer {
+    font-size: 0.875em;
+}
+.editorial-footer p {
+    margin-block: 0.3em;
+}
+.sidebar .editorial-footer {
+    margin-block-start: 2em;
+    padding-block-start: 1em;
+    border-block-start: 1px solid var(--sidebar-spacer);
+    color: var(--sidebar-fg);
+}
+.sidebar .editorial-footer a {
+    color: var(--sidebar-active);
+}
+.content .editorial-footer {
+    margin-block-start: 3em;
+    padding-block: 1em;
+    border-block-start: 1px solid var(--table-border-color);
+    color: var(--fg);
+}
+.content .editorial-footer a {
+    color: var(--links);
+}
+#mdbook-sidebar-toggle-anchor:checked ~ .page-wrapper .content .editorial-footer {
+    display: none;
+}
+@media print {
+    .editorial-footer {
+        display: none;
+    }
+}
+/* Like the footer in the sidebar of Editorial: below a line, at the bottom of
+   the sidebar when the chapters don't fill it. */
+html:is(.editorial-light, .editorial-dark) .sidebar .sidebar-scrollbox {
+    display: flex;
+    flex-direction: column;
+}
+html:is(.editorial-light, .editorial-dark) .sidebar .sidebar-scrollbox > *,
+html:is(.editorial-light, .editorial-dark) .sidebar .sidebar-scrollbox::before {
+    flex-shrink: 0;
+}
+html:is(.editorial-light, .editorial-dark) .sidebar .sidebar-scrollbox::before {
+    align-self: flex-start;
+}
+html:is(.editorial-light, .editorial-dark) .sidebar .editorial-footer {
+    margin-block-start: auto;
+    padding-block-start: 1.25em;
+}
+html:is(.editorial-light, .editorial-dark) .sidebar .chapter {
+    margin-block-end: 2.5em;
+}
+html:is(.editorial-light, .editorial-dark) .editorial-footer {
+    border-block-start: 2px solid var(--editorial-border);
+    color: var(--sidebar-fg);
+}
+html:is(.editorial-light, .editorial-dark) .editorial-footer a {
+    border-block-end: 1px dotted;
+    text-decoration: none;
+}
+html:is(.editorial-light, .editorial-dark) .editorial-footer a:hover {
+    border-block-end-style: solid;
 }
 
 /* Room at the sides for the arrows to the previous and next chapter, which

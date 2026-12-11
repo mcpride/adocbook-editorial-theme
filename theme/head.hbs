@@ -5,7 +5,10 @@
     // 2. Puts the title of the page in the menu bar, after the title of the
     //    book. editorial.css then hides it in the page, except when printing.
     //    Other themes keep the menu bar as it was.
-    // Both happen while the page loads, so nothing jumps afterwards.
+    // 3. Puts the footer from theme/header.hbs at the end of the sidebar and
+    //    at the end of the page. editorial.css shows the one at the end of the
+    //    page only while the sidebar is closed.
+    // 1 and 2 happen while the page loads, so nothing jumps afterwards.
     (function () {
         const themes = [
             ['editorial-light', 'Editorial Light'],
@@ -62,6 +65,25 @@
             return true;
         }
 
+        function addFooters() {
+            const template = document.getElementById('editorial-footer');
+            if (!template) {
+                return;
+            }
+            const places = [
+                ['sidebar', document.querySelector('#mdbook-sidebar .sidebar-scrollbox')],
+                ['page', document.getElementById('mdbook-content')],
+            ];
+            for (const [name, place] of places) {
+                if (place) {
+                    const footer = document.createElement('footer');
+                    footer.className = 'editorial-footer editorial-footer-' + name;
+                    footer.appendChild(template.content.cloneNode(true));
+                    place.appendChild(footer);
+                }
+            }
+        }
+
         const moveTheTitle = titleInMenuBar && !isPrintPage;
         if (moveTheTitle) {
             document.documentElement.classList.add('editorial-title-in-menu-bar');
@@ -81,6 +103,7 @@
                 moveTitle();
             }
             observer.disconnect();
+            addFooters();
         });
     })();
 </script>

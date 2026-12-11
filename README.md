@@ -11,7 +11,8 @@ the chapters in capitals.
   backgrounds.
 
 The title of the page is in the menu bar, after the title of the book, not
-above the text. When printing, it's above the text again, because the menu bar
+above the text. A footer with copyright, imprint and so on can go at the end of
+the sidebar, like in Editorial. When printing, it's above the text again, because the menu bar
 isn't printed. The text uses the whole width of the page, instead of the narrow
 column of the built-in themes.
 
@@ -26,7 +27,10 @@ adocbook serve --open
 - `theme/editorial.css` holds both themes. All its rules only apply while one
   of them is selected, so the other themes keep working.
 - `theme/head.hbs` adds "Editorial Light" and "Editorial Dark" to the theme
-  menu and puts the title of the page in the menu bar.
+  menu, puts the title of the page in the menu bar and the footer in the
+  sidebar.
+- `theme/header.hbs` holds the footer. This file belongs to the book: the
+  sample footer in it is only an example.
 - `theme/fonts/` holds Roboto Slab. It's part of the book, so readers don't load
   anything from Google.
 
@@ -46,6 +50,8 @@ additional-css = ["theme/editorial.css"]
 the reader's system.
 
 If the book already has a `theme/head.hbs`, add the script from this one to it.
+If it already has a `theme/header.hbs`, add the `<template>` from this one to
+it.
 If it has its own `theme/index.hbs`, add the menu entries there instead:
 
 ```html
@@ -55,6 +61,30 @@ If it has its own `theme/index.hbs`, add the menu entries there instead:
 
 On Windows, Roboto Slab needs an adocBook that includes the fix for fonts in
 `theme/fonts/`. With an older one, the headings fall back to another serif font.
+
+## The footer
+
+The footer is the `<template id="editorial-footer">` in `theme/header.hbs`. Its
+content can be any HTML. It's at the end of the sidebar; while the sidebar is
+closed, for example on phones, it's at the end of the page instead. It isn't
+printed. Without the template, there's no footer.
+
+`theme/header.hbs` is a Handlebars template, so the footer can differ by
+language, and links to pages of the book start with `{{ path_to_root }}`:
+
+```hbs
+<template id="editorial-footer">
+{{#if (eq language "de")}}
+    <p>© 2026 Ihr Name. Alle Rechte vorbehalten.</p>
+    <p><a href="{{ path_to_root }}impressum.html">Impressum</a></p>
+{{else}}
+    <p>© 2026 Your name. All rights reserved.</p>
+    <p><a href="{{ path_to_root }}imprint.html">Imprint</a></p>
+{{/if}}
+</template>
+```
+
+The footer is there in the other themes too, because it belongs to the book.
 
 ## Changing them
 
@@ -92,6 +122,7 @@ To keep the title of the page above the text, set `titleInMenuBar` in
 
 - The design is based on [Editorial](https://html5up.net/editorial) by HTML5 UP,
   under the [Creative Commons Attribution 3.0](https://html5up.net/license)
-  license.
+  license. The sample footer credits it; keep a credit like that somewhere in
+  the book.
 - Roboto Slab is under the Apache License 2.0, see
   `theme/fonts/ROBOTO-SLAB-LICENSE.txt`.
