@@ -11,10 +11,10 @@ the chapters in capitals.
   backgrounds.
 
 The title of the page is in the menu bar, after the title of the book, not
-above the text. A footer with copyright, imprint and so on can go at the end of
-the sidebar, like in Editorial. When printing, it's above the text again, because the menu bar
-isn't printed. The text uses the whole width of the page, instead of the narrow
-column of the built-in themes.
+above the text. When printing, it's above the text again, because the menu bar
+isn't printed. A footer with copyright, imprint and so on can go at the end of
+the sidebar, like in Editorial. The text uses the whole width of the page,
+instead of the narrow column of the built-in themes.
 
 This directory is a sample book that uses them. To see it, run this here:
 
